@@ -28,6 +28,8 @@
 
 - Add ability to display events using data directly over serial connection
 
+    - This would allow the display to be used as a 3D realtime display if connected to a computer with a script built for that. This would also open the system for more complex functionality.
+
 - Try to make custom NeoPixel library (can drastically speed up display rate)
     
     - I had issues using the amount assembler code needed on the Due, but AVR chips may be better.
@@ -36,6 +38,12 @@
 
 - Complete voxel display converter
 
+    - We began work on a script that could take in a 3D animation and map it to the display. This is far from complete and currently totally unnecessary, but would be a fun addition to the system.
+
 - Port to IceCube SVN
 
+    - We started this proect on GitHub because it was easier at the time, but this project should be moved to the IceCube SVN to be more easily accessed by the collaboration.
+
 - Try to speed up touch event handling and have the code check for touch events more often (speeding up NeoPixel display will help with this also)
+
+    - Because the NeoPixels take so long to update and the Due only has a single thread to work with, touch events don't register all the time. To get around this, we have the system set up so that the user can hold a button and the touch events will work well, but this is not intuitive and must be explained to new users. Making the touch events interrupts may be helpful, but will most likely have undesired side effects on the NeoPixel display.
