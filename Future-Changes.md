@@ -1,5 +1,7 @@
 - Fix comparison mechanism for descriptive filenames
 
+    - Currently uses a very inefficient search mechanism that grows like n^2. This was done to save time in initial coding and since folders are currently capped at 255 items, it doesn't present much of an issue. It will if this parameter is changed, and should be fixed anyway.
+
 - Allow for either more events per folder or have converter create more subfolders
 
 - Make user interface more user-friendly
