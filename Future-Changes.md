@@ -8,13 +8,23 @@
 
 - Make user interface more user-friendly
 
+    - The current user interface on the touchscreen uses very basic rectangles. The layout is also probably not the most efficient. Improving the design of the buttons and text placement are the first thing to fix. Beyond that, many hours of user testing will drastically improve the usability of the display by untrained users.
+
 - Change NeoPixel display to use multiple strands in parallel for faster refresh rate
+
+    - Currently the refresh rate is about 170ms per time bin. This is the biggest limitation of the display right now. This may be improved by splitting the NeoPixels into separate strands, but may still be limited by the microcontroller if it can only run one thread at a time. Teensys have the ability to to multi-thread, so they may be worth using instead. The Due was originally chosen for the amount of pins and memory it has available. This must be taken into account when choosing a replacement.
 
 - Add a best fit line for events that have one
 
+    - Find a good way to display a best fit line like the realtime display.
+
 - Make code more modular using structs, etc.
 
+    - Currently the Arduino code is built specifically for the Due and is all contained in one file. There is some room to reorganize the code to make it easier to work with using header files, structs, and other features of the C language.
+
 - Finish adding ability to add files over serial connection
+
+    - In order to not have to keep removing and replacing the SD card when adding new files, we set up separate `.ino` and `.py` files for sending data over the serial connection on the Due. We began to add this functionality to the primary `.ino` file, but have not set up the user interface to utilize it and have not tested adding a serial connection after the initial `setup()` method. This would be a nice, but unnecessary addition.
 
 - Add ability to display events using data directly over serial connection
 
